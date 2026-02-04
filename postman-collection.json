@@ -1,0 +1,156 @@
+{
+  "info": {
+    "name": "API Playground - Profile API",
+    "description": "Complete API collection for testing the Profile Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        },
+        "description": "Test if the API is running"
+      }
+    },
+    {
+      "name": "Get Profile",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/profile",
+          "host": ["{{base_url}}"],
+          "path": ["profile"]
+        },
+        "description": "Retrieve the complete profile information"
+      }
+    },
+    {
+      "name": "Create/Update Profile",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Sania Goyal\",\n  \"email\": \"B23385@students.iitmandi.ac.in\",\n  \"education\": \"B.Tech in Materials Science and Engineering, IIT Mandi (2023-2027) | CGPA: 8.03\",\n  \"github\": \"https://github.com/saniagoyal\",\n  \"linkedin\": \"https://linkedin.com/in/saniagoyal\",\n  \"portfolio\": \"https://leetcode.com/saniagoyal\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/profile",
+          "host": ["{{base_url}}"],
+          "path": ["profile"]
+        },
+        "description": "Create or update profile information"
+      }
+    },
+    {
+      "name": "Get All Projects",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/projects",
+          "host": ["{{base_url}}"],
+          "path": ["projects"]
+        },
+        "description": "Get all projects"
+      }
+    },
+    {
+      "name": "Get Projects by Skill",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/projects?skill=python",
+          "host": ["{{base_url}}"],
+          "path": ["projects"],
+          "query": [
+            {
+              "key": "skill",
+              "value": "python",
+              "description": "Filter projects by skill"
+            }
+          ]
+        },
+        "description": "Get projects filtered by a specific skill"
+      }
+    },
+    {
+      "name": "Get All Skills",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/skills",
+          "host": ["{{base_url}}"],
+          "path": ["skills"]
+        },
+        "description": "Get all skills"
+      }
+    },
+    {
+      "name": "Get Top Skills",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/skills/top",
+          "host": ["{{base_url}}"],
+          "path": ["skills", "top"]
+        },
+        "description": "Get top 10 skills"
+      }
+    },
+    {
+      "name": "Search All Data",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/search?q=python",
+          "host": ["{{base_url}}"],
+          "path": ["search"],
+          "query": [
+            {
+              "key": "q",
+              "value": "python",
+              "description": "Search query"
+            }
+          ]
+        },
+        "description": "Search across profile, skills, and projects"
+      }
+    },
+    {
+      "name": "Get Work Experience",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/work",
+          "host": ["{{base_url}}"],
+          "path": ["work"]
+        },
+        "description": "Get work experience (uses projects)"
+      }
+    }
+  ]
+}

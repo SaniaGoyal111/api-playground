@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Playground - Sania Goyal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .search-section {
+            margin-bottom: 40px;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"], input[type="email"], textarea {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 15px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #5568d3;
+        }
+
+        button.delete-btn {
+            background: #dc3545;
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        button.delete-btn:hover {
+            background: #c82333;
+        }
+
+        button.edit-btn {
+            background: #ffc107;
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+        button.edit-btn:hover {
+            background: #e0a800;
+        }
+
+        button.save-btn {
+            background: #28a745;
+        }
+
+        button.save-btn:hover {
+            background: #218838;
+        }
+
+        button.cancel-btn {
+            background: #6c757d;
+        }
+
+        button.cancel-btn:hover {
+            background: #5a6268;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .quick-btn {
+            padding: 10px 20px;
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .quick-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .results {
+            margin-top: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f9f9f9;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .profile-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .info-item {
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+
+        .info-value {
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .info-value a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .info-value a:hover {
+            text-decoration: underline;
+        }
+
+        .skill-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        .skill-item {
+            padding: 12px;
+            background: white;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .skill-actions {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+        }
+
+        .project-card {
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+        }
+
+        .project-title {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .project-description {
+            color: #666;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .project-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .project-links a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+
+        .project-links a:hover {
+            text-decoration: underline;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+            font-size: 1.2em;
+        }
+
+        .error {
+            padding: 15px;
+            background: #fee;
+            border: 1px solid #fcc;
+            border-radius: 10px;
+            color: #c00;
+            margin-top: 20px;
+        }
+
+        .success {
+            padding: 15px;
+            background: #dff0d8;
+            border: 1px solid #d6e9c6;
+            border-radius: 10px;
+            color: #3c763d;
+            margin-top: 20px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-style: italic;
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            font-size: 1.5em;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .add-btn {
+            background: #28a745;
+            margin-bottom: 20px;
+        }
+
+        .add-btn:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 API Playground</h1>
+        <p class="subtitle">Sania Goyal - Portfolio & Skills Management</p>
+
+        <div class="search-section">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search for skills, projects, or anything..." />
+                <button onclick="search()">Search</button>
+            </div>
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="viewProfile()">📋 View Profile</button>
+                <button class="quick-btn" onclick="editProfile()">✏️ Edit Profile</button>
+                <button class="quick-btn" onclick="viewAllSkills()">💡 All Skills</button>
+                <button class="quick-btn" onclick="viewAllProjects()">🚀 All Projects</button>
+                <button class="quick-btn" onclick="searchBySkill('Python')">🐍 Python Projects</button>
+            </div>
+        </div>
+
+        <div id="results" class="results"></div>
+
+        <div class="footer">
+            <p>Built with ❤️ using Express + SQLite | IIT Mandi | <a href="/cdn-cgi/l/email-protection#46047475757e73063532332223283235682f2f322b2728222f682725682f28" style="color: #667eea;">Contact</a></p>
+        </div>
+    </div>
+
+    <!-- Profile Edit Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">✏️ Edit Profile</div>
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="profileName" />
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="profileEmail" />
+            </div>
+            <div class="form-group">
+                <label>Education</label>
+                <textarea id="profileEducation"></textarea>
+            </div>
+            <div class="form-group">
+                <label>GitHub</label>
+                <input type="text" id="profileGithub" />
+            </div>
+            <div class="form-group">
+                <label>LinkedIn</label>
+                <input type="text" id="profileLinkedin" />
+            </div>
+            <div class="form-group">
+                <label>Portfolio/LeetCode</label>
+                <input type="text" id="profilePortfolio" />
+            </div>
+            <div class="modal-actions">
+                <button class="cancel-btn" onclick="closeProfileModal()">Cancel</button>
+                <button class="save-btn" onclick="saveProfile()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skill Add/Edit Modal -->
+    <div id="skillModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" id="skillModalTitle">Add Skill</div>
+            <div class="form-group">
+                <label>Skill Name</label>
+                <input type="text" id="skillName" placeholder="e.g., Python, React, etc." />
+            </div>
+            <div class="modal-actions">
+                <button class="cancel-btn" onclick="closeSkillModal()">Cancel</button>
+                <button class="save-btn" onclick="saveSkill()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Add/Edit Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" id="projectModalTitle">Add Project</div>
+            <div class="form-group">
+                <label>Project Title</label>
+                <input type="text" id="projectTitle" />
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="projectDescription"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Link (GitHub/Demo)</label>
+                <input type="text" id="projectLinks" />
+            </div>
+            <div class="modal-actions">
+                <button class="cancel-btn" onclick="closeProjectModal()">Cancel</button>
+                <button class="save-btn" onclick="saveProject()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        const API_URL = window.location.origin;
+        let currentSkillId = null;
+        let currentProjectId = null;
+
+        // ============ SEARCH & VIEW FUNCTIONS ============
+
+        async function search() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (!query) {
+                alert('Please enter a search term');
+                return;
+            }
+
+            showLoading();
+
+            try {
+                const response = await fetch(`${API_URL}/search?q=${encodeURIComponent(query)}`);
+                const data = await response.json();
+                displaySearchResults(data);
+            } catch (error) {
+                showError('Failed to search. Make sure the server is running.');
+            }
+        }
+
+        async function viewProfile() {
+            showLoading();
+
+            try {
+                const response = await fetch(`${API_URL}/profile`);
+                const data = await response.json();
+                displayProfile(data);
+            } catch (error) {
+                showError('Failed to load profile. Make sure the server is running.');
+            }
+        }
+
+        async function viewAllSkills() {
+            showLoading();
+
+            try {
+                const response = await fetch(`${API_URL}/skills`);
+                const data = await response.json();
+                displaySkills(data);
+            } catch (error) {
+                showError('Failed to load skills.');
+            }
+        }
+
+        async function viewAllProjects() {
+            showLoading();
+
+            try {
+                const response = await fetch(`${API_URL}/projects`);
+                const data = await response.json();
+                displayProjects(data);
+            } catch (error) {
+                showError('Failed to load projects.');
+            }
+        }
+
+        async function searchBySkill(skill) {
+            showLoading();
+
+            try {
+                const response = await fetch(`${API_URL}/projects?skill=${encodeURIComponent(skill)}`);
+                const data = await response.json();
+                displayProjects(data, `Projects with "${skill}"`);
+            } catch (error) {
+                showError('Failed to search projects.');
+            }
+        }
+
+        // ============ PROFILE FUNCTIONS ============
+
+        async function editProfile() {
+            try {
+                const response = await fetch(`${API_URL}/profile`);
+                const data = await response.json();
+                
+                document.getElementById('profileName').value = data.name || '';
+                document.getElementById('profileEmail').value = data.email || '';
+                document.getElementById('profileEducation').value = data.education || '';
+                document.getElementById('profileGithub').value = data.github || '';
+                document.getElementById('profileLinkedin').value = data.linkedin || '';
+                document.getElementById('profilePortfolio').value = data.portfolio || '';
+                
+                document.getElementById('profileModal').style.display = 'block';
+            } catch (error) {
+                showError('Failed to load profile for editing.');
+            }
+        }
+
+        async function saveProfile() {
+            const profileData = {
+                name: document.getElementById('profileName').value,
+                email: document.getElementById('profileEmail').value,
+                education: document.getElementById('profileEducation').value,
+                github: document.getElementById('profileGithub').value,
+                linkedin: document.getElementById('profileLinkedin').value,
+                portfolio: document.getElementById('profilePortfolio').value
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/profile`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(profileData)
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    closeProfileModal();
+                    showSuccess('Profile updated successfully!');
+                    viewProfile();
+                } else {
+                    showError(data.error || 'Failed to update profile');
+                }
+            } catch (error) {
+                showError('Failed to save profile.');
+            }
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profileModal').style.display = 'none';
+        }
+
+        // ============ SKILL FUNCTIONS ============
+
+        function openAddSkillModal() {
+            currentSkillId = null;
+            document.getElementById('skillModalTitle').textContent = 'Add New Skill';
+            document.getElementById('skillName').value = '';
+            document.getElementById('skillModal').style.display = 'block';
+        }
+
+        function openEditSkillModal(id, name) {
+            currentSkillId = id;
+            document.getElementById('skillModalTitle').textContent = 'Edit Skill';
+            document.getElementById('skillName').value = name;
+            document.getElementById('skillModal').style.display = 'block';
+        }
+
+        async function saveSkill() {
+            const skillName = document.getElementById('skillName').value.trim();
+            
+            if (!skillName) {
+                alert('Please enter a skill name');
+                return;
+            }
+
+            try {
+                let response;
+                if (currentSkillId) {
+                    // Update existing skill
+                    response = await fetch(`${API_URL}/skills/${currentSkillId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ skill_name: skillName })
+                    });
+                } else {
+                    // Add new skill
+                    response = await fetch(`${API_URL}/skills`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ skill_name: skillName })
+                    });
+                }
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    closeSkillModal();
+                    showSuccess(data.message);
+                    viewAllSkills();
+                } else {
+                    showError(data.error || 'Failed to save skill');
+                }
+            } catch (error) {
+                showError('Failed to save skill.');
+            }
+        }
+
+        async function deleteSkill(id, name) {
+            if (!confirm(`Are you sure you want to delete "${name}"?`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/skills/${id}`, {
+                    method: 'DELETE'
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showSuccess('Skill deleted successfully!');
+                    viewAllSkills();
+                } else {
+                    showError(data.error || 'Failed to delete skill');
+                }
+            } catch (error) {
+                showError('Failed to delete skill.');
+            }
+        }
+
+        function closeSkillModal() {
+            document.getElementById('skillModal').style.display = 'none';
+            currentSkillId = null;
+        }
+
+        // ============ PROJECT FUNCTIONS ============
+
+        function openAddProjectModal() {
+            currentProjectId = null;
+            document.getElementById('projectModalTitle').textContent = 'Add New Project';
+            document.getElementById('projectTitle').value = '';
+            document.getElementById('projectDescription').value = '';
+            document.getElementById('projectLinks').value = '';
+            document.getElementById('projectModal').style.display = 'block';
+        }
+
+        function openEditProjectModal(id, title, description, links) {
+            currentProjectId = id;
+            document.getElementById('projectModalTitle').textContent = 'Edit Project';
+            document.getElementById('projectTitle').value = title;
+            document.getElementById('projectDescription').value = description || '';
+            document.getElementById('projectLinks').value = links || '';
+            document.getElementById('projectModal').style.display = 'block';
+        }
+
+        async function saveProject() {
+            const projectData = {
+                title: document.getElementById('projectTitle').value.trim(),
+                description: document.getElementById('projectDescription').value.trim(),
+                links: document.getElementById('projectLinks').value.trim()
+            };
+
+            if (!projectData.title) {
+                alert('Please enter a project title');
+                return;
+            }
+
+            try {
+                let response;
+                if (currentProjectId) {
+                    // Update existing project
+                    response = await fetch(`${API_URL}/projects/${currentProjectId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(projectData)
+                    });
+                } else {
+                    // Add new project
+                    response = await fetch(`${API_URL}/projects`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(projectData)
+                    });
+                }
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    closeProjectModal();
+                    showSuccess(data.message);
+                    viewAllProjects();
+                } else {
+                    showError(data.error || 'Failed to save project');
+                }
+            } catch (error) {
+                showError('Failed to save project.');
+            }
+        }
+
+        async function deleteProject(id, title) {
+            if (!confirm(`Are you sure you want to delete "${title}"?`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/projects/${id}`, {
+                    method: 'DELETE'
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showSuccess('Project deleted successfully!');
+                    viewAllProjects();
+                } else {
+                    showError(data.error || 'Failed to delete project');
+                }
+            } catch (error) {
+                showError('Failed to delete project.');
+            }
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').style.display = 'none';
+            currentProjectId = null;
+        }
+
+        // ============ DISPLAY FUNCTIONS ============
+
+        function displayProfile(profile) {
+            const html = `
+                <div class="section">
+                    <h2>
+                        👤 Profile
+                        <button class="edit-btn" onclick="editProfile()">✏️ Edit</button>
+                    </h2>
+                    <div class="profile-info">
+                        <div class="info-item">
+                            <div class="info-label">Name</div>
+                            <div class="info-value">${profile.name}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Email</div>
+                            <div class="info-value"><a href="mailto:${profile.email}">${profile.email}</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Education</div>
+                            <div class="info-value">${profile.education || 'N/A'}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Phone</div>
+                            <div class="info-value">7412841928</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">GitHub</div>
+                            <div class="info-value"><a href="${profile.github}" target="_blank">${profile.github}</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">LinkedIn</div>
+                            <div class="info-value"><a href="${profile.linkedin}" target="_blank">${profile.linkedin}</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">LeetCode</div>
+                            <div class="info-value"><a href="${profile.portfolio}" target="_blank">${profile.portfolio}</a></div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Achievement</div>
+                            <div class="info-value">🏆 1st Position in Design Practicum (2.5L Grant)</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">LeetCode Progress</div>
+                            <div class="info-value">200+ DSA Problems Solved</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('results').innerHTML = html;
+        }
+
+        function displaySkills(skills) {
+            if (skills.length === 0) {
+                document.getElementById('results').innerHTML = '<div class="empty">No skills found</div>';
+                return;
+            }
+
+            const skillItems = skills.map(skill => `
+                <div class="skill-item">
+                    <div>${skill.skill_name}</div>
+                    <div class="skill-actions">
+                        <button class="edit-btn" onclick="openEditSkillModal(${skill.id}, '${skill.skill_name}')">✏️</button>
+                        <button class="delete-btn" onclick="deleteSkill(${skill.id}, '${skill.skill_name}')">🗑️</button>
+                    </div>
+                </div>
+            `).join('');
+
+            const html = `
+                <div class="section">
+                    <h2>
+                        💡 Skills
+                        <button class="add-btn" onclick="openAddSkillModal()">+ Add Skill</button>
+                    </h2>
+                    <div class="skill-list">
+                        ${skillItems}
+                    </div>
+                </div>
+            `;
+            document.getElementById('results').innerHTML = html;
+        }
+
+        function displayProjects(projects, title = 'Projects') {
+            if (projects.length === 0) {
+                document.getElementById('results').innerHTML = '<div class="empty">No projects found</div>';
+                return;
+            }
+
+            const projectCards = projects.map(project => `
+                <div class="project-card">
+                    <div class="project-title">${project.title}</div>
+                    <div class="project-description">${project.description || 'No description'}</div>
+                    <div class="project-links">
+                        <a href="${project.links}" target="_blank">View Project →</a>
+                        <div class="project-actions">
+                            <button class="edit-btn" onclick="openEditProjectModal(${project.id}, '${project.title.replace(/'/g, "\\'")}', '${(project.description || '').replace(/'/g, "\\'")}', '${project.links}')">✏️ Edit</button>
+                            <button class="delete-btn" onclick="deleteProject(${project.id}, '${project.title.replace(/'/g, "\\'")}')">🗑️ Delete</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            const html = `
+                <div class="section">
+                    <h2>
+                        🚀 ${title}
+                        <button class="add-btn" onclick="openAddProjectModal()">+ Add Project</button>
+                    </h2>
+                    ${projectCards}
+                </div>
+            `;
+            document.getElementById('results').innerHTML = html;
+        }
+
+        function displaySearchResults(data) {
+            let html = '';
+
+            if (data.profile) {
+                html += `
+                    <div class="section">
+                        <h2>👤 Profile Match</h2>
+                        <div class="profile-info">
+                            <div class="info-item">
+                                <div class="info-label">Name</div>
+                                <div class="info-value">${data.profile.name}</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-label">Email</div>
+                                <div class="info-value">${data.profile.email}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (data.skills && data.skills.length > 0) {
+                const skillItems = data.skills.map(skill => `
+                    <div class="skill-item">
+                        <div>${skill.skill_name}</div>
+                    </div>
+                `).join('');
+
+                html += `
+                    <div class="section">
+                        <h2>💡 Skills Match</h2>
+                        <div class="skill-list">
+                            ${skillItems}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (data.projects && data.projects.length > 0) {
+                const projectCards = data.projects.map(project => `
+                    <div class="project-card">
+                        <div class="project-title">${project.title}</div>
+                        <div class="project-description">${project.description || 'No description'}</div>
+                        <div class="project-links">
+                            <a href="${project.links}" target="_blank">View Project →</a>
+                        </div>
+                    </div>
+                `).join('');
+
+                html += `
+                    <div class="section">
+                        <h2>🚀 Projects Match</h2>
+                        ${projectCards}
+                    </div>
+                `;
+            }
+
+            if (!html) {
+                html = '<div class="empty">No results found for your search</div>';
+            }
+
+            document.getElementById('results').innerHTML = html;
+        }
+
+        function showLoading() {
+            document.getElementById('results').innerHTML = '<div class="loading">Loading...</div>';
+        }
+
+        function showError(message) {
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error';
+            errorDiv.innerHTML = `❌ ${message}`;
+            document.getElementById('results').insertBefore(errorDiv, document.getElementById('results').firstChild);
+            setTimeout(() => errorDiv.remove(), 5000);
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.createElement('div');
+            successDiv.className = 'success';
+            successDiv.innerHTML = `✅ ${message}`;
+            document.getElementById('results').insertBefore(successDiv, document.getElementById('results').firstChild);
+            setTimeout(() => successDiv.remove(), 3000);
+        }
+
+        // Load profile on page load
+        window.onload = () => {
+            viewProfile();
+        };
+
+        // Allow Enter key to search
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                search();
+            }
+        });
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            const profileModal = document.getElementById('profileModal');
+            const editModal = document.getElementById('editModal');
+            const skillModal = document.getElementById('skillModal');
+            const projectModal = document.getElementById('projectModal');
+            
+            if (event.target === profileModal) {
+                profileModal.style.display = 'none';
+            }
+            if (event.target === editModal) {
+                editModal.style.display = 'none';
+            }
+            if (event.target === skillModal) {
+                skillModal.style.display = 'none';
+            }
+            if (event.target === projectModal) {
+                projectModal.style.display = 'none';
+            }
+        };
+    </script>
+</body>
+</html>
