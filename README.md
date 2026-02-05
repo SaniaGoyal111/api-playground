@@ -218,32 +218,13 @@ Use a SQLite browser tool to edit `profile.db` directly.
 
 ## 🚀 Deployment
 
-### Option 1: Render.com (Free & Easy)
+### Render.com (Free & Easy)
 1. Create account on render.com
 2. Create new "Web Service"
 3. Connect your GitHub repository
 4. Build command: `npm install`
 5. Start command: `npm start`
 6. Deploy!
-
-### Option 2: Railway.app
-1. Create account on railway.app
-2. Click "New Project" → "Deploy from GitHub"
-3. Select your repository
-4. Railway auto-detects Node.js and deploys
-
-### Option 3: Heroku
-1. Create account on heroku.com
-2. Install Heroku CLI
-3. Run:
-   ```bash
-   heroku login
-   heroku create your-app-name
-   git push heroku main
-   ```
-
-### Option 4: Vercel (for serverless)
-Requires slight modifications for serverless functions, but very easy to deploy.
 
 ## 🌐 Environment Variables
 
@@ -304,30 +285,6 @@ Close the database file if open in another program.
 ### CORS errors
 Make sure CORS is enabled in `server.js` (it already is).
 
-## ✨ Acceptance Criteria Met
-
-- ✅ GET /health returns 200
-- ✅ Queries return correct filtered results
-- ✅ Profile data is visible via UI
-- ✅ Database schema documented
-- ✅ Seeded with real data
-- ✅ Frontend calls hosted API
-- ✅ README with architecture, setup, and repo link
-
-## 🔗 Important Links
-
-- **Repository**: [github.com/saniagoyal](https://github.com/saniagoyal)
-- **Live Demo**: [Deploy and add your URL here]
-- **Documentation**: See this README
-
-## 📧 Contact
-
-**Sania Goyal**  
-Roll No: B23385  
-Email: B23385@students.iitmandi.ac.in  
-GitHub: [@saniagoyal](https://github.com/saniagoyal)  
-LinkedIn: [Sania Goyal](https://linkedin.com/in/saniagoyal)  
-LeetCode: [saniagoyal](https://leetcode.com/saniagoyal)
 
 ## 🎯 Known Limitations
 
@@ -336,20 +293,8 @@ LeetCode: [saniagoyal](https://leetcode.com/saniagoyal)
 3. Basic error handling (can be enhanced)
 4. Single profile limitation (can be extended for multi-user)
 
-## 🚀 Future Enhancements
+## 🔗 Important Links
 
-- [ ] Add authentication (JWT)
-- [ ] Implement rate limiting
-- [ ] Add request logging
-- [ ] Migrate to PostgreSQL for production
-- [ ] Add unit tests
-- [ ] Add API versioning
-- [ ] Implement pagination
-
-## 📄 License
-
-MIT License - feel free to use this for your project!
-
----
-
-**Built with ❤️ for the Backend Assessment**
+- **Repository**: [github.com/saniagoyal](https://github.com/saniagoyal)
+- **Live Demo**: [Deploy and add your URL here](https://me-api-playground-dhip.onrender.com)
+- **Resume**: [Resume Link](https://drive.google.com/file/d/12VZZtI5sVH77gQtst7ML9fBXnflrWKpz/view?usp=sharing)
